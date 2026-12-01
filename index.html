@@ -649,8 +649,8 @@ function kirimSekali(d, onResult){
   var selesai=false;
   var timer=setTimeout(function(){
     if(selesai)return; selesai=true;
-    onResult({status:'error',net:true,message:'Waktu tunggu habis (sinyal lemah).'});
-  },25000);
+    onResult({status:'error',net:true,message:'Tidak ada balasan dari server tepat waktu (sinyal lemah atau Google sedang lambat).'});
+  },45000);
   function akhir(res){
     if(selesai)return; selesai=true; clearTimeout(timer); onResult(res);
   }
@@ -681,7 +681,7 @@ function kirimKeServer(d, onResult, onProgress){
     ke++;
     if(onProgress)onProgress(ke,maks);
     kirimSekali(d,function(res){
-      if(res && res.net && ke<maks){
+      if(res && (res.net || res.status==='busy') && ke<maks){
         setTimeout(coba, ke*3000);
         return;
       }
@@ -753,7 +753,7 @@ function cekKonfirmasi(){
     } else {
       // Gagal: JANGAN kunci form, tetap di halaman Kendala, beri tahu staf untuk coba lagi
       const msg=res && res.message ? res.message : 'Tidak diketahui.';
-      var tambahan=res && res.net ? '\n\nData MUNGKIN sudah tersimpan. Tekan "Lihat Rangkuman →" sekali lagi setelah sinyal membaik — aman, laporan tidak akan tercatat dobel.' : '\n\nSilakan tekan "Lihat Rangkuman →" sekali lagi untuk mencoba ulang.';
+      var tambahan=res && (res.net || res.status==='busy') ? '\n\nData MUNGKIN sudah tersimpan. Tekan "Lihat Rangkuman →" sekali lagi setelah sinyal membaik — aman, laporan tidak akan tercatat dobel.' : '\n\nSilakan tekan "Lihat Rangkuman →" sekali lagi untuk mencoba ulang.';
       alert('❌ Laporan GAGAL dikonfirmasi ke Google Sheets.\n\nPenyebab: '+msg+tambahan+'\nJika terus gagal, hubungi admin.');
     }
   },function(ke,maks){
