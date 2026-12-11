@@ -134,19 +134,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <label>Lokasi Proyek <span class="req">*</span></label>
       <select id="lokasi">
         <option value="">-- Pilih Lokasi --</option>
-        <option>AMP GOLOMONGKOK</option>
+        <option>AMP GM</option>
         <option>AMP KENARI</option>
-        <option>AMP WAEPESI</option>
+        <option>AMP WP</option>
         <option>CIAO</option>
-        <option>KANTOR COWANG DERENG</option>
-        <option>KANTOR PUSAT RUTENG</option>
-        <option>KANTOR SURABAYA</option>
-        <option>KEBUN DALONG</option>
-        <option>QUARRY WAERENO-ROBO</option>
-        <option>WORKSHOP LEDA</option>
-        <option>WORKSHOP REMPAH</option>
-        <option>WATU NGGONG-MOMBOK 2026</option>
+        <option>KANTOR CD</option>
+        <option>KP RUTENG</option>
+        <option>KANTOR SBY</option>
+        <option>DALONG</option>
+        <option>WAERENO-ROBO</option>
+        <option>LEDA</option>
+        <option>REMPAH</option>
+        <option>WM 2026</option>
         <option>BENCANA ALAM RDP 2026</option>
+        <option>IJD WAWB</option>
         <option>PROYEK LAINNYA</option>
       </select>
     </div>
@@ -799,7 +800,7 @@ function buildAndShow(d){
   if(adaStokBBM){
     sh+=`<div class="sg"><div class="sl">Stok BBM Lokasi</div>
       <div class="sr"><div class="sk">Stok Awal</div><div class="sv">${d.stokAwal} Ltr</div></div>
-      <div class="sr"><div class="sk">BBM Masuk</div><div class="sv">${d.masukCD} Ltr</div></div>
+      <div class="sr"><div class="sk">Masuk</div><div class="sv">${d.masukCD} Ltr</div></div>
       <div class="sr"><div class="sk">Total</div><div class="sv">${d.total} Ltr</div></div>
       <div class="sr"><div class="sk">Keluar</div><div class="sv">${keluar||'-'} Ltr</div></div>
       <div class="sr"><div class="sk">Sisa</div><div class="sv">${d.sisa} Ltr</div></div>
@@ -829,7 +830,7 @@ function buildAndShow(d){
   const stokBlock=adaStokBBM
     ?`⛽ *STOK BBM LOKASI*
 Awal     : ${d.stokAwal} Ltr
-BBM Masuk: ${d.masukCD} Ltr
+Masuk    : ${d.masukCD} Ltr
 Total    : ${d.total} Ltr
 Keluar   : ${keluar||'-'} Ltr
 Sisa     : ${d.sisa} Ltr
@@ -837,11 +838,11 @@ Sisa     : ${d.sisa} Ltr
 `:'';
 
   document.getElementById('wa-text').textContent=
-`📋 *HASIL KERJA HARIAN*
+`📋 *HASIL KERJA*
 📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
-${stokBlock}🚧 *HASIL KERJA*${waUnits||'\n   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${stokBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
 ${kendalaBlock}${d.cat?'\n\n📝 *Rencana Kerja Besok:*\n'+d.cat:''}
 ━━━━━━━━━━━━━━━`;
 }
@@ -944,6 +945,6 @@ function resetAll(){
   go(1);
 }
 </script>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-11 (v10)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-11 (v12)</div>
 </body>
 </html>
