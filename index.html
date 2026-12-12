@@ -842,7 +842,7 @@ Sisa     : ${d.sisa} Ltr
 📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
-${stokBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${stokBlock}🚧 *HASIL KERJA*${waUnits||'\n   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
 ${kendalaBlock}${d.cat?'\n\n📝 *Rencana Kerja Besok:*\n'+d.cat:''}
 ━━━━━━━━━━━━━━━`;
 }
@@ -945,6 +945,6 @@ function resetAll(){
   go(1);
 }
 </script>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-11 (v12)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-12 (v13)</div>
 </body>
 </html>
