@@ -164,7 +164,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <!-- P2: BBM -->
 <div class="panel" id="p2">
   <div class="card">
-    <div class="ct">⛽ Stok BBM Lokasi</div>
+    <div class="ct">⛽ Stok BBM</div>
     <div class="r2">
       <div class="f"><label>Stok Awal (Ltr)</label><input id="stok_awal" type="number" placeholder="0" oninput="calcBBM()"></div>
       <div class="f"><label>BBM Masuk (Ltr)</label><input id="masuk_cd" type="number" placeholder="0" oninput="calcBBM()"></div>
@@ -175,6 +175,20 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     </div>
     <div class="hint" style="margin-top:7px">Total dan Sisa dihitung otomatis</div>
     <div class="pill" style="margin-top:10px"><div class="pill-txt">💡 Apabila tidak mengurus pengeluaran BBM, tidak perlu diisi — langsung tekan <strong>Lanjut</strong>.</div></div>
+  </div>
+  <div class="card">
+    <div class="ct">🧱 Stok Semen</div>
+    <div class="r2">
+      <div class="f"><label>Stok Awal (Sak)</label><input id="semen_awal" type="number" placeholder="0" oninput="calcSemen()"></div>
+      <div class="f"><label>Masuk (Sak)</label><input id="semen_masuk" type="number" placeholder="0" oninput="calcSemen()"></div>
+    </div>
+    <div class="r2" style="margin-top:9px">
+      <div class="f"><label>Total (Sak)</label><input id="semen_total" type="number" readonly placeholder="—"></div>
+      <div class="f"><label>Keluar (Sak)</label><input id="semen_keluar" type="number" placeholder="0" oninput="calcSemen()"></div>
+    </div>
+    <div class="f" style="margin-top:9px"><label>Sisa (Sak)</label><input id="semen_sisa" type="number" readonly placeholder="—"></div>
+    <div class="hint" style="margin-top:7px">Total dan Sisa dihitung otomatis</div>
+    <div class="pill" style="margin-top:10px"><div class="pill-txt">💡 Apabila tidak mengurus semen, tidak perlu diisi — langsung tekan <strong>Lanjut</strong>.</div></div>
   </div>
   <div class="nav"><button class="bb" onclick="go(1)">← Kembali</button><button class="bn" onclick="next(2)">Lanjut →</button></div>
 </div>
@@ -519,6 +533,15 @@ function calcBBM(){
   document.getElementById('stok_sisa').value=((a+b)-k)||'';
 }
 
+function calcSemen(){
+  const a=+document.getElementById('semen_awal').value||0;
+  const m=+document.getElementById('semen_masuk').value||0;
+  const k=+document.getElementById('semen_keluar').value||0;
+  const adaIsi=(document.getElementById('semen_awal').value!==''||document.getElementById('semen_masuk').value!==''||document.getElementById('semen_keluar').value!=='');
+  document.getElementById('semen_total').value=(a+m)||'';
+  document.getElementById('semen_sisa').value=adaIsi?String((a+m)-k):'';
+}
+
 function buatSelectUnit(){
   return `<select class="unit-alat">
     <option value="">-- Pilih Unit --</option>
@@ -638,6 +661,7 @@ function collectData(){
     jenis:'bbm',
     stokAwal:v('stok_awal')||'0',masukCD:v('masuk_cd')||'0',
     total:v('stok_total')||'0',sisa:v('stok_sisa')||'-',
+    semenAwal:v('semen_awal')||'0',semenMasuk:v('semen_masuk')||'0',semenTotal:v('semen_total')||'0',semenKeluar:v('semen_keluar')||'0',semenSisa:v('semen_sisa')||'-',
     units:getUnits(),
     rkVal:(function(){var el=document.querySelector('[name=ada_kendala]:checked');return el?el.value:''})()||'',
     ku:v('kendala_urai'),ks:v('kendala_sol'),cat:v('catatan'),
@@ -788,6 +812,7 @@ function buildAndShow(d){
 
   // Cek apakah stok BBM diisi atau semua nol/kosong
   const adaStokBBM=(+d.stokAwal||0)+(+d.masukCD||0)+(+d.total||0)>0;
+  const adaSemen=(+d.semenAwal||0)+(+d.semenMasuk||0)+(+d.semenTotal||0)+(+d.semenKeluar||0)>0;
 
   // ---- Summary card ----
   let sh=`<div class="ct">📄 Rangkuman Laporan</div>`;
@@ -798,12 +823,21 @@ function buildAndShow(d){
   </div>`;
 
   if(adaStokBBM){
-    sh+=`<div class="sg"><div class="sl">Stok BBM Lokasi</div>
+    sh+=`<div class="sg"><div class="sl">Stok BBM</div>
       <div class="sr"><div class="sk">Stok Awal</div><div class="sv">${d.stokAwal} Ltr</div></div>
       <div class="sr"><div class="sk">Masuk</div><div class="sv">${d.masukCD} Ltr</div></div>
       <div class="sr"><div class="sk">Total</div><div class="sv">${d.total} Ltr</div></div>
       <div class="sr"><div class="sk">Keluar</div><div class="sv">${keluar||'-'} Ltr</div></div>
       <div class="sr"><div class="sk">Sisa</div><div class="sv">${d.sisa} Ltr</div></div>
+    </div>`;
+  }
+  if(adaSemen){
+    sh+=`<div class="sg"><div class="sl">Stok Semen</div>
+      <div class="sr"><div class="sk">Stok Awal</div><div class="sv">${d.semenAwal} Sak</div></div>
+      <div class="sr"><div class="sk">Masuk</div><div class="sv">${d.semenMasuk} Sak</div></div>
+      <div class="sr"><div class="sk">Total</div><div class="sv">${d.semenTotal} Sak</div></div>
+      <div class="sr"><div class="sk">Keluar</div><div class="sv">${d.semenKeluar} Sak</div></div>
+      <div class="sr"><div class="sk">Sisa</div><div class="sv">${d.semenSisa} Sak</div></div>
     </div>`;
   }
   if(d.units.length){
@@ -828,7 +862,7 @@ function buildAndShow(d){
   });
 
   const stokBlock=adaStokBBM
-    ?`⛽ *STOK BBM LOKASI*
+    ?`⛽ *STOK BBM*
 Awal     : ${d.stokAwal} Ltr
 Masuk    : ${d.masukCD} Ltr
 Total    : ${d.total} Ltr
@@ -837,12 +871,22 @@ Sisa     : ${d.sisa} Ltr
 ━━━━━━━━━━━━━━━
 `:'';
 
+  const semenBlock=adaSemen
+    ?`🧱 *STOK SEMEN*
+Awal     : ${d.semenAwal} Sak
+Masuk    : ${d.semenMasuk} Sak
+Total    : ${d.semenTotal} Sak
+Keluar   : ${d.semenKeluar} Sak
+Sisa     : ${d.semenSisa} Sak
+━━━━━━━━━━━━━━━
+`:'';
+
   document.getElementById('wa-text').textContent=
 `📋 *HASIL KERJA*
 📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
-${stokBlock}🚧 *HASIL KERJA*${waUnits||'\n   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${stokBlock}${semenBlock}🚧 *HASIL KERJA*${waUnits||'\n   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
 ${kendalaBlock}${d.cat?'\n\n📝 *Rencana Kerja Besok:*\n'+d.cat:''}
 ━━━━━━━━━━━━━━━`;
 }
@@ -917,7 +961,7 @@ function resetAll(){
   if(chk)chk.checked=false;
   const box=document.getElementById('rk-confirm');
   if(box){box.style.borderColor='';box.style.background='';}
-  ['stok_awal','masuk_cd','stok_total','stok_sisa','kendala_urai','kendala_sol','catatan'].forEach(id=>{
+  ['stok_awal','masuk_cd','stok_total','stok_sisa','semen_awal','semen_masuk','semen_total','semen_keluar','semen_sisa','kendala_urai','kendala_sol','catatan'].forEach(id=>{
     const el=document.getElementById(id);if(el)el.value='';
   });
   document.getElementById('nama').value='';
@@ -945,6 +989,6 @@ function resetAll(){
   go(1);
 }
 </script>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-12 (v13)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-12 (v15)</div>
 </body>
 </html>
