@@ -642,6 +642,12 @@ function fmtDate(d){
   const bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   return `${day}/${bln[+m-1]}/${y}`;
 }
+function tglBesok(d){
+  if(!d)return'';
+  const p=d.split('-'); const t=new Date(+p[0],+p[1]-1,+p[2]+1);
+  const m=('0'+(t.getMonth()+1)).slice(-2), dd=('0'+t.getDate()).slice(-2);
+  return fmtDate(t.getFullYear()+'-'+m+'-'+dd);
+}
 function fmtDateFile(d){return d?d.replace(/-/g,''):''}
 
 function getUnits(){
@@ -851,12 +857,12 @@ function buildAndShow(d){
 
   // ---- WA message ----
   const kendalaBlock=d.rkVal==='ada'
-    ?`⚠️ *Kendala:*\n${d.ku||'-'}${d.ks?'\n🔧 Solusi: '+d.ks:''}`
-    :`✅ Tidak ada kendala`;
+    ?`⚠️ *KENDALA:*\n${d.ku||'-'}${d.ks?'\n🔧 SOLUSI: '+d.ks:''}`
+    :`✅ TIDAK ADA KENDALA`;
 
   let waUnits='';
   d.units.forEach(u=>{
-    waUnits+=`\n⚙️ *${u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
+    waUnits+=`\n⚙️ *${u.alat==='PEKERJAAN LAINNYA'?'PEK LAIN':u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
     waUnits+=`   BBM: ${u.bbm} Ltr  |  Hasil: ${u.prod} ${u.sat}\n`;
     if(u.ket)waUnits+=`   ${u.ket}\n`;
   });
@@ -882,12 +888,12 @@ Sisa     : ${d.semenSisa} Sak
 `:'';
 
   document.getElementById('wa-text').textContent=
-`📋 *HASIL KERJA*
+`📋 *LAP HASIL KERJA*
 📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
-${stokBlock}${semenBlock}🚧 *HASIL KERJA*${waUnits||'\n   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
-${kendalaBlock}${d.cat?'\n\n📝 *Rencana Kerja Besok:*\n'+d.cat:''}
+${stokBlock}${semenBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${kendalaBlock}${d.cat?'\n\n📝 *RENCANA KERJA '+tglBesok(d.tgl)+':*\n'+d.cat:''}
 ━━━━━━━━━━━━━━━`;
 }
 
@@ -989,6 +995,6 @@ function resetAll(){
   go(1);
 }
 </script>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-12 (v15)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-13 (v16)</div>
 </body>
 </html>
