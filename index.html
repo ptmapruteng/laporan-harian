@@ -80,6 +80,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 .btn-wa{width:100%;margin-top:10px;padding:12px;border:none;border-radius:var(--r);background:var(--wa);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 2px 8px rgba(37,211,102,.3)}
 .toast{display:none;text-align:center;font-size:12px;font-weight:600;color:var(--ht);background:var(--hl);border-radius:8px;padding:9px;margin-top:7px}
+.lihat-bg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:50;overflow-y:auto;padding:16px}
+.lihat-box{background:#fff;border-radius:var(--r);max-width:480px;margin:0 auto;padding:16px}
+.lihat-box select,.lihat-box input[type=date]{width:100%;margin-bottom:10px}
 .btn-reset{width:100%;padding:9px;border:1.5px solid var(--g300);border-radius:var(--r);background:#fff;color:var(--g500);font-size:12px;cursor:pointer;margin-top:8px}
 .pill{display:flex;align-items:flex-start;gap:8px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 12px;margin-top:10px}
 .pill-txt{font-size:12px;color:#166534;line-height:1.5}
@@ -161,6 +164,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   </div>
 
   <div class="nav"><button class="bn bf" id="btn-lanjut-p1" onclick="next(1)">Lanjut →</button></div>
+  <button class="btn-reset" style="margin-top:14px" onclick="bukaLihat()">📄 Lihat laporan yang sudah dikirim</button>
 </div>
 
 <!-- P2: BBM -->
@@ -199,7 +203,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="panel" id="p3">
   <div class="card">
     <div class="ct">🚧 Hasil Kerja</div>
-    <div class="pill" style="margin-bottom:10px"><div class="pill-txt">💡 Apabila tidak mengurus unit kendaraan & alat berat, pilih <strong>"PEKERJAAN LAINNYA"</strong> di bagian Pilih Unit paling bawah.</div></div>
+    <div class="pill" style="margin-bottom:10px"><div class="pill-txt">💡 Apabila tidak mengurus unit kendaraan & alat berat, pilih <strong>"PEKERJAAN LAINNYA"</strong> di bagian Pilih Unit, kelompok <strong>UNIT LAINNYA</strong>.</div></div>
     <div id="unit-list">
       <div class="unit">
         <div class="ul"><span>⚙️ Unit 1</span><button class="btn-hapus" onclick="hapusUnit(this)" title="Hapus unit ini">×</button></div>
@@ -338,6 +342,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
               <option>PANAS ALAT</option>
               <option>PENGIRIMAN KE LOKASI LAIN</option>
               <option>PEKERJAAN LAINNYA</option>
+              <option>TENAGA KERJA</option>
+              <option>SUBKON</option>
             </optgroup>
           </select>
         </div>
@@ -494,7 +500,7 @@ function next(from){
     const units=document.querySelectorAll('#unit-list .unit');
     const adaYangTerisi=[...units].some(function(u){var el=u.querySelector('.unit-alat');return el&&el.value.trim()!=='';});
     if(!adaYangTerisi){
-      alert('Minimal 1 unit harus dipilih.\n\nJika tidak mengurus kendaraan atau alat berat, pilih "PEKERJAAN LAINNYA" di bagian Pilih Unit paling bawah.');
+      alert('Minimal 1 unit harus dipilih.\n\nJika tidak mengurus kendaraan atau alat berat, pilih "PEKERJAAN LAINNYA" di bagian Pilih Unit, kelompok UNIT LAINNYA.');
       return;
     }
 
@@ -593,7 +599,7 @@ function buatSelectUnit(){
       <option>FINISHER NIGATA NF 6C</option><option>FINISHER NIGATA NF220</option>
     </optgroup>
     <optgroup label="── UNIT LAINNYA ──">
-      <option>GENSET</option><option>MESIN ALKON</option><option>PANAS ALAT</option><option>PENGIRIMAN KE LOKASI LAIN</option><option>PEKERJAAN LAINNYA</option>
+      <option>GENSET</option><option>MESIN ALKON</option><option>PANAS ALAT</option><option>PENGIRIMAN KE LOKASI LAIN</option><option>PEKERJAAN LAINNYA</option><option>TENAGA KERJA</option><option>SUBKON</option>
     </optgroup>
   </select>`;
 }
@@ -814,6 +820,51 @@ function cekKonfirmasi(){
   });
 }
 
+function buatTeksWA(d){
+  let keluar=0; d.units.forEach(u=>keluar+=(+u.bbm||0));
+  const adaStokBBM=(+d.stokAwal||0)+(+d.masukCD||0)+(+d.total||0)>0;
+  const adaSemen=(+d.semenAwal||0)+(+d.semenMasuk||0)+(+d.semenTotal||0)+(+d.semenKeluar||0)>0;
+  // ---- WA message ----
+  const kendalaBlock=d.rkVal==='ada'
+    ?`⚠️ *KENDALA:*\n${d.ku||'-'}${d.ks?'\n🔧 SOLUSI: '+d.ks:''}`
+    :`✅ TIDAK ADA KENDALA`;
+
+  let waUnits='';
+  d.units.forEach(u=>{
+    waUnits+=`\n⚙️ *${u.alat==='PEKERJAAN LAINNYA'?'PEK LAIN':u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
+    waUnits+=`   BBM: ${u.bbm} Ltr  |  Hasil: ${u.prod} ${u.sat}\n`;
+    if(u.ket)waUnits+=`   ${u.ket}\n`;
+  });
+
+  const stokBlock=adaStokBBM
+    ?`⛽ *STOK BBM*
+Awal     : ${d.stokAwal} Ltr
+Masuk    : ${d.masukCD} Ltr
+Total    : ${d.total} Ltr
+Keluar   : ${keluar||'-'} Ltr
+Sisa     : ${d.sisa} Ltr
+━━━━━━━━━━━━━━━
+`:'';
+
+  const semenBlock=adaSemen
+    ?`🧱 *STOK SEMEN*
+Awal     : ${d.semenAwal} Sak
+Masuk    : ${d.semenMasuk} Sak
+Total    : ${d.semenTotal} Sak
+Keluar   : ${d.semenKeluar} Sak
+Sisa     : ${d.semenSisa} Sak
+━━━━━━━━━━━━━━━
+`:'';
+
+  return `📋 *LAP HASIL KERJA*
+📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
+👤 ${d.nama}
+━━━━━━━━━━━━━━━
+${stokBlock}${semenBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${kendalaBlock}${d.cat?'\n\n📝 *RENCANA KERJA '+tglBesok(d.tgl)+':*\n'+d.cat:''}
+━━━━━━━━━━━━━━━`;
+}
+
 function buildAndShow(d){
   d=d||collectData();
   let keluar=0; d.units.forEach(u=>keluar+=(+u.bbm||0));
@@ -857,46 +908,7 @@ function buildAndShow(d){
   }
   document.getElementById('sum-card').innerHTML=sh;
 
-  // ---- WA message ----
-  const kendalaBlock=d.rkVal==='ada'
-    ?`⚠️ *KENDALA:*\n${d.ku||'-'}${d.ks?'\n🔧 SOLUSI: '+d.ks:''}`
-    :`✅ TIDAK ADA KENDALA`;
-
-  let waUnits='';
-  d.units.forEach(u=>{
-    waUnits+=`\n⚙️ *${u.alat==='PEKERJAAN LAINNYA'?'PEK LAIN':u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
-    waUnits+=`   BBM: ${u.bbm} Ltr  |  Hasil: ${u.prod} ${u.sat}\n`;
-    if(u.ket)waUnits+=`   ${u.ket}\n`;
-  });
-
-  const stokBlock=adaStokBBM
-    ?`⛽ *STOK BBM*
-Awal     : ${d.stokAwal} Ltr
-Masuk    : ${d.masukCD} Ltr
-Total    : ${d.total} Ltr
-Keluar   : ${keluar||'-'} Ltr
-Sisa     : ${d.sisa} Ltr
-━━━━━━━━━━━━━━━
-`:'';
-
-  const semenBlock=adaSemen
-    ?`🧱 *STOK SEMEN*
-Awal     : ${d.semenAwal} Sak
-Masuk    : ${d.semenMasuk} Sak
-Total    : ${d.semenTotal} Sak
-Keluar   : ${d.semenKeluar} Sak
-Sisa     : ${d.semenSisa} Sak
-━━━━━━━━━━━━━━━
-`:'';
-
-  document.getElementById('wa-text').textContent=
-`📋 *LAP HASIL KERJA*
-📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
-👤 ${d.nama}
-━━━━━━━━━━━━━━━
-${stokBlock}${semenBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
-${kendalaBlock}${d.cat?'\n\n📝 *RENCANA KERJA '+tglBesok(d.tgl)+':*\n'+d.cat:''}
-━━━━━━━━━━━━━━━`;
+  document.getElementById('wa-text').textContent=buatTeksWA(d);
 }
 
 function kunciForm(){
@@ -907,6 +919,67 @@ function kunciForm(){
     btn.style.opacity='.5';
     btn.style.cursor='not-allowed';
     btn.textContent='🔒 Laporan sudah dikirim';
+  }
+}
+
+function bukaLihat(){
+  var src=document.getElementById('nama'), dst=document.getElementById('lihat-nama');
+  if(dst.options.length<2){ dst.innerHTML=src.innerHTML; }
+  dst.value=src.value||'';
+  var t=new Date();
+  var hariIni=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
+  var tg=document.getElementById('lihat-tgl');
+  tg.max=hariIni;
+  tg.value=document.getElementById('tgl').value||hariIni;
+  document.getElementById('lihat-info').textContent='';
+  document.getElementById('lihat-hasil').style.display='none';
+  document.getElementById('lihat-modal').style.display='block';
+}
+function tutupLihat(){document.getElementById('lihat-modal').style.display='none';}
+
+function lihatLaporan(){
+  var nama=document.getElementById('lihat-nama').value;
+  var tgl=document.getElementById('lihat-tgl').value;
+  var info=document.getElementById('lihat-info');
+  var btn=document.getElementById('lihat-cari');
+  document.getElementById('lihat-hasil').style.display='none';
+  if(!nama||!tgl){ info.textContent='Pilih nama dan tanggal terlebih dahulu.'; return; }
+  info.textContent='⏳ Mencari laporan...';
+  btn.disabled=true;
+  var selesai=false, timer=null;
+  function akhir(res){
+    if(selesai)return; selesai=true; clearTimeout(timer); btn.disabled=false;
+    if(res && res.status==='ok' && res.data){
+      document.getElementById('lihat-teks').textContent=buatTeksWA(res.data);
+      document.getElementById('lihat-hasil').style.display='block';
+      info.textContent='✅ Laporan ditemukan.';
+    } else if(res && res.status==='notfound'){
+      info.textContent='Laporan tidak ditemukan untuk nama dan tanggal ini. Pastikan nama dan tanggal sudah benar, atau laporan memang belum terkirim.';
+    } else {
+      var m=(res && res.message)?String(res.message):'';
+      if(/Unexpected|JSON/i.test(m)) m='Fitur ini belum aktif di server. Hubungi admin.';
+      info.textContent='❌ '+(m||'Gagal mengambil laporan. Coba lagi.');
+    }
+  }
+  timer=setTimeout(function(){akhir({status:'error',message:'Tidak ada balasan dari server tepat waktu (sinyal lemah). Coba lagi.'});},45000);
+  fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:'LIHAT:'+JSON.stringify({nama:nama,tgl:tgl})})
+  .then(function(r){return r.text();})
+  .then(function(t){var res; try{res=JSON.parse(t);}catch(e){res={status:'error',message:'Respons server tidak valid.'};} akhir(res);})
+  .catch(function(err){akhir({status:'error',message:'Koneksi gagal: '+(err.message||'tidak diketahui')});});
+}
+
+function copyLihat(){
+  var txt=document.getElementById('lihat-teks').textContent;
+  function manual(){
+    var box=document.getElementById('lihat-teks');
+    var range=document.createRange(); range.selectNodeContents(box);
+    var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    alert('Penyalinan otomatis tidak didukung browser ini.\n\nTeks sudah diseleksi — tekan dan tahan, lalu pilih "Copy" / "Salin" secara manual.');
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext){
+    navigator.clipboard.writeText(txt).then(function(){showToast('toast-lihat');}).catch(function(){ if(fallbackCopy(txt))showToast('toast-lihat'); else manual(); });
+  } else {
+    if(fallbackCopy(txt))showToast('toast-lihat'); else manual();
   }
 }
 
@@ -997,6 +1070,21 @@ function resetAll(){
   go(1);
 }
 </script>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-14 (v17)</div>
+<div class="lihat-bg" id="lihat-modal">
+  <div class="lihat-box">
+    <div class="ct">📄 Lihat Laporan yang Sudah Dikirim</div>
+    <div class="f"><label>Nama Karyawan</label><select id="lihat-nama"></select></div>
+    <div class="f"><label>Tanggal Laporan</label><input id="lihat-tgl" type="date"></div>
+    <button class="bn" style="width:100%;margin-bottom:8px" id="lihat-cari" onclick="lihatLaporan()">🔍 Tampilkan Laporan</button>
+    <div class="hint" id="lihat-info" style="margin:6px 0;font-size:12px"></div>
+    <div id="lihat-hasil" style="display:none">
+      <div class="wa-card"><div class="wa-tx" id="lihat-teks" style="max-height:none"></div></div>
+      <button class="btn-wa" onclick="copyLihat()">📋 Salin Pesan WA</button>
+      <div class="toast" id="toast-lihat">✅ Tersalin! Buka grup WA dan tempel pesan.</div>
+    </div>
+    <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
+  </div>
+</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v19)</div>
 </body>
 </html>
