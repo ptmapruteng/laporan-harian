@@ -183,7 +183,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <div class="pill" style="margin-top:10px"><div class="pill-txt">💡 Apabila tidak mengurus pengeluaran BBM, tidak perlu diisi — langsung tekan <strong>Lanjut</strong>.</div></div>
   </div>
   <div class="card">
-    <div class="ct">🧱 Stok Semen</div>
+    <div class="ct">🏛️ Stok Semen</div>
     <div class="r2">
       <div class="f"><label>Stok Awal (Sak)</label><input id="semen_awal" type="number" placeholder="0" oninput="calcSemen()"></div>
       <div class="f"><label>Masuk (Sak)</label><input id="semen_masuk" type="number" placeholder="0" oninput="calcSemen()"></div>
@@ -847,7 +847,7 @@ Sisa     : ${d.sisa} Ltr
 `:'';
 
   const semenBlock=adaSemen
-    ?`🧱 *STOK SEMEN*
+    ?`🏛️ *STOK SEMEN*
 Awal     : ${d.semenAwal} Sak
 Masuk    : ${d.semenMasuk} Sak
 Total    : ${d.semenTotal} Sak
@@ -860,8 +860,8 @@ Sisa     : ${d.semenSisa} Sak
 📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
-${stokBlock}${semenBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
-${kendalaBlock}${d.cat?'\n\n📝 *RENCANA KERJA '+tglBesok(d.tgl)+':*\n'+d.cat:''}
+${stokBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
+${semenBlock}${kendalaBlock}${d.cat?'\n\n📝 *RENCANA KERJA '+tglBesok(d.tgl)+':*\n'+d.cat:''}
 ━━━━━━━━━━━━━━━`;
 }
 
@@ -1103,6 +1103,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v20)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v23)</div>
 </body>
 </html>
