@@ -943,6 +943,7 @@ function lihatLaporan(){
   var info=document.getElementById('lihat-info');
   var btn=document.getElementById('lihat-cari');
   document.getElementById('lihat-hasil').style.display='none';
+  document.getElementById('lihat-chips').innerHTML='';
   if(!nama||!tgl){ info.textContent='Pilih nama dan tanggal terlebih dahulu.'; return; }
   info.textContent='⏳ Mencari laporan...';
   btn.disabled=true;
@@ -954,7 +955,23 @@ function lihatLaporan(){
       document.getElementById('lihat-hasil').style.display='block';
       info.textContent='✅ Laporan ditemukan.';
     } else if(res && res.status==='notfound'){
-      info.textContent='Laporan tidak ditemukan untuk nama dan tanggal ini. Pastikan nama dan tanggal sudah benar, atau laporan memang belum terkirim.';
+      var tsd=res.tersedia||[], mirip=res.namaMirip||[];
+      if(tsd.length){
+        info.textContent='Tidak ada laporan atas nama ini pada tanggal '+fmtDate(tgl)+'. Laporan yang ada untuk nama ini — tekan tanggalnya untuk melihat:';
+        var box=document.getElementById('lihat-chips');
+        tsd.forEach(function(t){
+          var iso=/^\d{4}-\d{2}-\d{2}$/.test(t);
+          var el=document.createElement(iso?'button':'span');
+          el.textContent=iso?fmtDate(t):t;
+          el.style.cssText='display:inline-block;margin:0 6px 6px 0;padding:6px 10px;border-radius:8px;font-size:12px;border:1.5px solid #d1d5db;background:#fff;';
+          if(iso){ el.onclick=function(){document.getElementById('lihat-tgl').value=t;lihatLaporan();}; el.style.cursor='pointer'; el.style.fontWeight='600'; }
+          box.appendChild(el);
+        });
+      } else if(mirip.length){
+        info.textContent='Nama "'+nama+'" tidak ditemukan di Sheets. Nama yang mirip di Sheets: '+mirip.join(', ')+'. Hubungi admin untuk menyamakan penulisan nama.';
+      } else {
+        info.textContent='Belum ada laporan sama sekali atas nama ini di Sheets.';
+      }
     } else {
       var m=(res && res.message)?String(res.message):'';
       if(/Unexpected|JSON/i.test(m)) m='Fitur ini belum aktif di server. Hubungi admin.';
@@ -1077,6 +1094,7 @@ function resetAll(){
     <div class="f"><label>Tanggal Laporan</label><input id="lihat-tgl" type="date"></div>
     <button class="bn" style="width:100%;margin-bottom:8px" id="lihat-cari" onclick="lihatLaporan()">🔍 Tampilkan Laporan</button>
     <div class="hint" id="lihat-info" style="margin:6px 0;font-size:12px"></div>
+    <div id="lihat-chips" style="margin-bottom:8px"></div>
     <div id="lihat-hasil" style="display:none">
       <div class="wa-card"><div class="wa-tx" id="lihat-teks" style="max-height:none"></div></div>
       <button class="btn-wa" onclick="copyLihat()">📋 Salin Pesan WA</button>
@@ -1085,6 +1103,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v19)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v20)</div>
 </body>
 </html>
