@@ -838,21 +838,21 @@ function buatTeksWA(d){
 
   const stokBlock=adaStokBBM
     ?`⛽ *STOK BBM*
-Awal     : ${d.stokAwal} Ltr
-Masuk    : ${d.masukCD} Ltr
-Total    : ${d.total} Ltr
-Keluar   : ${keluar||'-'} Ltr
-Sisa     : ${d.sisa} Ltr
+Awal      : ${d.stokAwal} Ltr
+Masuk     : ${d.masukCD} Ltr
+Total     : ${d.total} Ltr
+Keluar    : ${keluar||'-'} Ltr
+Sisa Stok : ${d.sisa} Ltr
 ━━━━━━━━━━━━━━━
 `:'';
 
   const semenBlock=adaSemen
     ?`🏛️ *STOK SEMEN*
-Awal     : ${d.semenAwal} Sak
-Masuk    : ${d.semenMasuk} Sak
-Total    : ${d.semenTotal} Sak
-Keluar   : ${d.semenKeluar} Sak
-Sisa     : ${d.semenSisa} Sak
+Awal      : ${d.semenAwal} Sak
+Masuk     : ${d.semenMasuk} Sak
+Total     : ${d.semenTotal} Sak
+Keluar    : ${d.semenKeluar} Sak
+Sisa Stok : ${d.semenSisa} Sak
 ━━━━━━━━━━━━━━━
 `:'';
 
@@ -887,7 +887,7 @@ function buildAndShow(d){
       <div class="sr"><div class="sk">Masuk</div><div class="sv">${d.masukCD} Ltr</div></div>
       <div class="sr"><div class="sk">Total</div><div class="sv">${d.total} Ltr</div></div>
       <div class="sr"><div class="sk">Keluar</div><div class="sv">${keluar||'-'} Ltr</div></div>
-      <div class="sr"><div class="sk">Sisa</div><div class="sv">${d.sisa} Ltr</div></div>
+      <div class="sr"><div class="sk">Sisa Stok</div><div class="sv">${d.sisa} Ltr</div></div>
     </div>`;
   }
   if(adaSemen){
@@ -896,7 +896,7 @@ function buildAndShow(d){
       <div class="sr"><div class="sk">Masuk</div><div class="sv">${d.semenMasuk} Sak</div></div>
       <div class="sr"><div class="sk">Total</div><div class="sv">${d.semenTotal} Sak</div></div>
       <div class="sr"><div class="sk">Keluar</div><div class="sv">${d.semenKeluar} Sak</div></div>
-      <div class="sr"><div class="sk">Sisa</div><div class="sv">${d.semenSisa} Sak</div></div>
+      <div class="sr"><div class="sk">Sisa Stok</div><div class="sv">${d.semenSisa} Sak</div></div>
     </div>`;
   }
   if(d.units.length){
@@ -1103,6 +1103,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-15 (v23)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-16 (v24)</div>
 </body>
 </html>
