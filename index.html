@@ -35,7 +35,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .f label .req{color:#dc2626;margin-left:2px}
 .f input,.f textarea,.f select{width:100%;padding:8px 10px;border:1.5px solid var(--g200);border-radius:8px;font-size:14px;color:var(--g900);background:var(--g50);transition:border-color .15s;outline:none;font-family:inherit}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:var(--hm);box-shadow:0 0 0 3px rgba(45,158,98,.1);background:#fff}
-.f input[readonly]{background:var(--g100);color:var(--g500)}
+.f input[readonly]{background:var(--g100);color:var(--g500);pointer-events:none;-moz-appearance:textfield;user-select:none;-webkit-user-select:none}
+.f input.isi:not(:focus){background:#fff8dc;border-color:#e6b422}
 .f textarea{resize:vertical;min-height:70px;line-height:1.5}
 .f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
 .f select optgroup{font-weight:700;color:var(--h);font-size:12px}
@@ -172,28 +173,28 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   <div class="card">
     <div class="ct">⛽ Stok BBM</div>
     <div class="r2">
-      <div class="f"><label>Stok Awal (Ltr)</label><input id="stok_awal" type="number" placeholder="0" oninput="calcBBM()"></div>
-      <div class="f"><label>BBM Masuk (Ltr)</label><input id="masuk_cd" type="number" placeholder="0" oninput="calcBBM()"></div>
+      <div class="f"><label>Stok Awal (Ltr)</label><input id="stok_awal" class="isi" type="number" placeholder="0" oninput="calcBBM()"></div>
+      <div class="f"><label>BBM Masuk (Ltr)</label><input id="masuk_cd" class="isi" type="number" placeholder="0" oninput="calcBBM()"></div>
     </div>
     <div class="r2" style="margin-top:9px">
-      <div class="f"><label>Total (Ltr)</label><input id="stok_total" type="number" readonly placeholder="—"></div>
-      <div class="f"><label>Sisa (Ltr)</label><input id="stok_sisa" type="number" readonly placeholder="—"></div>
+      <div class="f"><label>Total (Ltr)</label><input id="stok_total" type="number" readonly tabindex="-1" placeholder="—"></div>
+      <div class="f"><label>Sisa (Ltr)</label><input id="stok_sisa" type="number" readonly tabindex="-1" placeholder="—"></div>
     </div>
-    <div class="hint" style="margin-top:7px">Total dan Sisa dihitung otomatis</div>
+    <div class="hint" style="margin-top:7px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff8dc;border:1.5px solid #e6b422;vertical-align:-1px"></span> Kolom kuning diisi manual &nbsp;·&nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--g100);border:1.5px solid #d1d5db;vertical-align:-1px"></span> kolom abu-abu dihitung otomatis</div>
     <div class="pill" style="margin-top:10px"><div class="pill-txt">💡 Apabila tidak mengurus pengeluaran BBM, tidak perlu diisi — langsung tekan <strong>Lanjut</strong>.</div></div>
   </div>
   <div class="card">
     <div class="ct">🏛️ Stok Semen</div>
     <div class="r2">
-      <div class="f"><label>Stok Awal (Sak)</label><input id="semen_awal" type="number" placeholder="0" oninput="calcSemen()"></div>
-      <div class="f"><label>Masuk (Sak)</label><input id="semen_masuk" type="number" placeholder="0" oninput="calcSemen()"></div>
+      <div class="f"><label>Stok Awal (Sak)</label><input id="semen_awal" class="isi" type="number" placeholder="0" oninput="calcSemen()"></div>
+      <div class="f"><label>Masuk (Sak)</label><input id="semen_masuk" class="isi" type="number" placeholder="0" oninput="calcSemen()"></div>
     </div>
     <div class="r2" style="margin-top:9px">
-      <div class="f"><label>Total (Sak)</label><input id="semen_total" type="number" readonly placeholder="—"></div>
-      <div class="f"><label>Keluar (Sak)</label><input id="semen_keluar" type="number" placeholder="0" oninput="calcSemen()"></div>
+      <div class="f"><label>Total (Sak)</label><input id="semen_total" type="number" readonly tabindex="-1" placeholder="—"></div>
+      <div class="f"><label>Keluar (Sak)</label><input id="semen_keluar" class="isi" type="number" placeholder="0" oninput="calcSemen()"></div>
     </div>
-    <div class="f" style="margin-top:9px"><label>Sisa (Sak)</label><input id="semen_sisa" type="number" readonly placeholder="—"></div>
-    <div class="hint" style="margin-top:7px">Total dan Sisa dihitung otomatis</div>
+    <div class="f" style="margin-top:9px"><label>Sisa (Sak)</label><input id="semen_sisa" type="number" readonly tabindex="-1" placeholder="—"></div>
+    <div class="hint" style="margin-top:7px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#fff8dc;border:1.5px solid #e6b422;vertical-align:-1px"></span> Kolom kuning diisi manual &nbsp;·&nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--g100);border:1.5px solid #d1d5db;vertical-align:-1px"></span> kolom abu-abu dihitung otomatis</div>
     <div class="pill" style="margin-top:10px"><div class="pill-txt">💡 Apabila tidak mengurus semen, tidak perlu diisi — langsung tekan <strong>Lanjut</strong>.</div></div>
   </div>
   <div class="nav"><button class="bb" onclick="go(1)">← Kembali</button><button class="bn" onclick="next(2)">Lanjut →</button></div>
@@ -834,7 +835,11 @@ function buatTeksWA(d){
   d.units.forEach(u=>{
     waUnits+=`\n⚙️ *${u.alat==='PEKERJAAN LAINNYA'?'PEK LAIN':u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
     waUnits+=`   BBM: ${u.bbm} Ltr  |  Hasil: ${u.prod} ${u.sat}\n`;
-    if(u.ket)waUnits+=`   ${u.ket}\n`;
+    if(u.ket){
+      // Beri indentasi yang sama pada SETIAP baris keterangan (staf sering menulis lebih dari satu baris)
+      const barisKet=String(u.ket).split(/\r?\n/).map(l=>l.trim()).filter(l=>l!=='');
+      if(barisKet.length)waUnits+=barisKet.map(l=>`   ${l}`).join('\n')+'\n';
+    }
   });
 
   const stokBlock=adaStokBBM
@@ -1104,6 +1109,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v31)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v34)</div>
 </body>
 </html>
