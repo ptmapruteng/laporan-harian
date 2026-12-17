@@ -834,7 +834,7 @@ function buatTeksWA(d){
   let waUnits='';
   d.units.forEach(u=>{
     waUnits+=`\n⚙️ *${u.alat==='PEKERJAAN LAINNYA'?'PEK LAIN':u.alat}*${u.opr?' ('+u.opr+')':''}\n`;
-    waUnits+=`   BBM: ${u.bbm} Ltr  |  Hasil: ${u.prod} ${u.sat}\n`;
+    waUnits+=`   BBM: ${u.bbm} Ltr,  Hasil: ${u.prod} ${u.sat}\n`;
     if(u.ket){
       // Beri indentasi yang sama pada SETIAP baris keterangan (staf sering menulis lebih dari satu baris)
       const barisKet=String(u.ket).split(/\r?\n/).map(l=>l.trim()).filter(l=>l!=='');
@@ -863,7 +863,7 @@ Keluar       : ${d.semenKeluar} Sak
 `:'';
 
   return `📋 *LAP HASIL KERJA*
-📍 ${d.lokasi}  |  ${fmtDate(d.tgl)}
+📍 ${d.lokasi},  ${fmtDate(d.tgl)}
 👤 ${d.nama}
 ━━━━━━━━━━━━━━━
 ${stokBlock}${waUnits?waUnits.replace(/^\n/,''):'   (tidak ada data unit)\n'}━━━━━━━━━━━━━━━
@@ -1109,6 +1109,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v34)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v36)</div>
 </body>
 </html>
