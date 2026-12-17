@@ -826,7 +826,7 @@ function buatTeksWA(d){
   const adaSemen=(+d.semenAwal||0)+(+d.semenMasuk||0)+(+d.semenTotal||0)+(+d.semenKeluar||0)>0;
   // ---- WA message ----
   const kendalaBlock=d.rkVal==='ada'
-    ?`⚠️ *KENDALA:*\n${d.ku||'-'}${d.ks?'\n🔧 SOLUSI: '+d.ks:''}`
+    ?`⚠️ *KENDALA:*\n${d.ku||'-'}${d.ks?'\n🔧 *SOLUSI:*\n'+d.ks:''}`
     :`✅ TIDAK ADA KENDALA`;
 
   let waUnits='';
@@ -1103,6 +1103,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-16 (v26)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v27)</div>
 </body>
 </html>
