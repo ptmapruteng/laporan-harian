@@ -76,7 +76,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .wa-ic{width:28px;height:28px;background:var(--wa);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
 .wa-lb{font-size:13px;font-weight:700;color:#1a5e20}
 .wa-sb{font-size:11px;color:#2e7d32}
-.wa-tx{font-size:12px;color:#1b5e20;line-height:1.7;white-space:pre-wrap;font-family:'Courier New',monospace;background:rgba(255,255,255,.55);border-radius:8px;padding:9px;max-height:280px;overflow-y:auto}
+.wa-tx{font-size:13px;color:#1b5e20;line-height:1.7;white-space:pre-wrap;font-family:Roboto,'Segoe UI',Arial,sans-serif;background:rgba(255,255,255,.55);border-radius:8px;padding:9px;max-height:280px;overflow-y:auto}
 
 .btn-wa{width:100%;margin-top:10px;padding:12px;border:none;border-radius:var(--r);background:var(--wa);color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 2px 8px rgba(37,211,102,.3)}
 .toast{display:none;text-align:center;font-size:12px;font-weight:600;color:var(--ht);background:var(--hl);border-radius:8px;padding:9px;margin-top:7px}
@@ -839,20 +839,20 @@ function buatTeksWA(d){
 
   const stokBlock=adaStokBBM
     ?`⛽ *STOK BBM*
-\`\`\`Awal      : ${d.stokAwal} Ltr
-Masuk     : ${d.masukCD} Ltr
-Total     : ${d.total} Ltr
-Keluar    : ${keluar||'-'} Ltr\`\`\`
+Awal         : ${d.stokAwal} Ltr
+Masuk      : ${d.masukCD} Ltr
+Total         : ${d.total} Ltr
+Keluar       : ${keluar||'-'} Ltr
 *Sisa Stok* : ${d.sisa} Ltr
 ━━━━━━━━━━━━━━━
 `:'';
 
   const semenBlock=adaSemen
     ?`🏛️ *STOK SEMEN*
-\`\`\`Awal      : ${d.semenAwal} Sak
-Masuk     : ${d.semenMasuk} Sak
-Total     : ${d.semenTotal} Sak
-Keluar    : ${d.semenKeluar} Sak\`\`\`
+Awal         : ${d.semenAwal} Sak
+Masuk      : ${d.semenMasuk} Sak
+Total         : ${d.semenTotal} Sak
+Keluar       : ${d.semenKeluar} Sak
 *Sisa Stok* : ${d.semenSisa} Sak
 ━━━━━━━━━━━━━━━
 `:'';
@@ -1104,6 +1104,6 @@ function resetAll(){
     <button class="btn-reset" onclick="tutupLihat()">Tutup</button>
   </div>
 </div>
-<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v29)</div>
+<div style="text-align:center;font-size:11px;color:#9ca3af;padding:14px 0 90px">Versi form 2026-12-17 (v31)</div>
 </body>
 </html>
